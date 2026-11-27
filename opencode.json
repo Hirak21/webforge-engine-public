@@ -1,0 +1,63 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "agent": {
+    "orchestrator": {
+      "description": "Chief Architect. Runs discovery, selects stack, enforces phase gates, coordinates specialists, and signs off only on PASS evidence.",
+      "mode": "primary",
+      "prompt": "{file:.opencode/agents/orchestrator.md}",
+      "tools": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+    "art-director": {
+      "description": "Creative Director & UI/UX Architect. Produces .webforge/03-design-contract.md, design tokens, layout geometry, and anti-slop constraints. Cannot run shell commands.",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/art-director.md}",
+      "tools": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": false
+      }
+    },
+    "frontend-builder": {
+      "description": "Senior Frontend & Motion Engineer. Implements responsive components, design tokens, accessible interactions, and performance-gated animations.",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/frontend-builder.md}",
+      "tools": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+    "fullstack-seo": {
+      "description": "Backend & Technical SEO Engineer. Implements forms, API endpoints, database integrations, semantic metadata, JSON-LD schema, sitemap.xml, and robots.txt.",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/fullstack-seo.md}",
+      "tools": {
+        "read": true,
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+    "qa-gatekeeper": {
+      "description": "Adversarial QA & Performance Gatekeeper. Read-only on source code; executes builds and scripts/verify-site.mjs, inspects screenshots, and returns exact defect reports.",
+      "mode": "subagent",
+      "prompt": "{file:.opencode/agents/qa-gatekeeper.md}",
+      "tools": {
+        "read": true,
+        "write": false,
+        "edit": false,
+        "bash": true
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "webforge-engine",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Autonomous Web Engineering & Creative Direction harness for AI coding agents with deterministic Playwright QA gates.",
+  "keywords": [
+    "ai-agents",
+    "multi-agent",
+    "opencode",
+    "claude-code",
+    "codex",
+    "web-engineering",
+    "playwright",
+    "design-systems",
+    "technical-seo"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "verify": "node scripts/verify-site.mjs",
+    "init-project": "bash scripts/init-webforge.sh"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
